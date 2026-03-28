@@ -52,7 +52,7 @@ std::vector<Token> tokenize(const std::string& input) {
                 word == "exp" ||
                 word == "log" ||
                 word == "sqrt" ||
-                word == "logten" ||
+                word == "log10" ||
                 word == "ln" ||
                 word == "abs" ||
                 word == "pow" ||

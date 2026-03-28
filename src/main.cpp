@@ -102,11 +102,6 @@ int main() {
 
             // Tokenize input
             const vector<Token> tokens = tokenize(input);
-            //cout << "Tokens: ";
-            //for (const auto& token : tokens) {
-            //    cout << "[" << static_cast<int>(token.type) << ", " << token.value << "], ";
-            //}
-            //cout << endl;
 
             // Initialize parser with the tokens
             Parser parser(tokens);
@@ -129,19 +124,15 @@ int main() {
 
             // If the input was an assigment then assign the variable
             if (parser.isAssignment()) {
-                //cout << "variable" << endl;
                 string varName = parser.getAssignVar();
                 const long double result = calc.evaluate(std::move(expression));
                 calc.assign(varName, result);
 
-				//cout << "varName: " << varName << endl;
-				//cout << "result: " << result << endl;
                 cout << varName << " = " << result << endl;
             }
 
             // Otherwise evaluate the expression and print the result
             else {
-				//cout << "expression" << endl;
                 const long double result = calc.evaluate(std::move(expression));
                 cout << calc.printTokens(tokens) << "= " << result << endl;
             }
