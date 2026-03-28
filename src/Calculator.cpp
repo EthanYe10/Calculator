@@ -16,6 +16,8 @@
 #include <iostream>
 #include <map>
 #include <memory>
+#include <sstream>
+#include <iomanip>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -89,12 +91,15 @@ void Calculator::clear() {
 
 // Formats a long double to a string, removing unnecessary trailing zeros
 std::string Calculator::formatNumber(const long double value) {
-    std::string str = std::to_string(value);
-    // Remove trailing zeros
-    str.erase(str.find_last_not_of('0') + 1, std::string::npos);
-    // If the last character is a decimal point, remove it
-    if (!str.empty() && str.back() == '.') {
-        str.pop_back();
+    std::ostringstream oss;
+    oss << std::setprecision(15) << value;
+    std::string str = oss.str();
+    // Only strip trailing zeros if there is a decimal point
+    if (str.find('.') != std::string::npos) {
+        str.erase(str.find_last_not_of('0') + 1, std::string::npos);
+        if (!str.empty() && str.back() == '.') {
+            str.pop_back();
+        }
     }
     return str;
 }
@@ -129,7 +134,7 @@ std::string Calculator::printTokens(const std::vector<Token>& tokens)
         
         // Handle number, where in some cases we want a space after and in some cases we don't
         if (token.type == TokenType::NUMBER) {
-            result += formatNumber(stod(token.value)); 
+            result += formatNumber(stold(token.value));
 
             // The only cases where we don't want a space after a number is when there is a 
             // closing parenthesis or a comma right after

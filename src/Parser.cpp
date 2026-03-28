@@ -185,10 +185,10 @@ std::unique_ptr<Node> Parser::parseMultiplication() {
 }
 
 std::unique_ptr<Node> Parser::parsePower() { // right associative
-	std::unique_ptr<Node> left = parseUnary(); // continue parsing left side 
-    if (checkType(TokenType::POWER)) { 
+	std::unique_ptr<Node> left = parseUnary(); // continue parsing left side
+    if (checkType(TokenType::POWER)) {
         next();
-        std::unique_ptr<Node> right = parseUnary(); // parse right side (right-associative)
+        std::unique_ptr<Node> right = parsePower(); // parse right side recursively (right-associative)
 
         return std::make_unique<PowerNode>(std::move(left), std::move(right)); // make power node from left and right sides
     }
@@ -216,7 +216,7 @@ std::unique_ptr<Node> Parser::parseUnary() {
 std::unique_ptr<Node> Parser::parsePrimary() {
     // Numbers
     if (checkType(TokenType::NUMBER)) {
-        long double value = stod(curr().value);
+        long double value = stold(curr().value);
         next();
         return std::make_unique<NumberNode>(value);
     }

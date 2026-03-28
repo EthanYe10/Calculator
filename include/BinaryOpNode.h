@@ -211,10 +211,12 @@ public:
 	 * @throws runtime_error if base is negative and exponent is non-integer
      */
     long double evaluate(const std::map<std::string, long double>& variables) const override {
-        if (base->evaluate(variables) < 0 && exponent->evaluate(variables) != floor(exponent->evaluate(variables))) {
+        const long double b = base->evaluate(variables);
+        const long double e = exponent->evaluate(variables);
+        if (b < 0 && e != std::floor(e)) {
             throw std::runtime_error("negative base with non-integer exponent");
         }
-        return pow(base->evaluate(variables), exponent->evaluate(variables));
+        return std::pow(b, e);
     }
 
     /**

@@ -110,13 +110,13 @@ public:
      * @throws runtime_error if child evaluates to negative number
     */
     long double evaluate(const std::map<std::string, long double>& variables) const override {
-
-        if (child->evaluate(variables) < 0) { throw std::runtime_error("cannot take factorial of negative number"); }
+        const long double val = child->evaluate(variables);
+        if (val < 0) { throw std::runtime_error("cannot take factorial of negative number"); }
 
         long double result = 1;
-        for (int i = 1; i <= static_cast<int>(child->evaluate(variables)); ++i) {
+        for (int i = 1; i <= static_cast<int>(val); ++i) {
             result *= i;
-		}
+        }
 
         return result;
     }
